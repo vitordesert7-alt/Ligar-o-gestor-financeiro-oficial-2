@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinancePro - Gestão & Apoio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.3s ease; }
+        .item-anim { animation: slideIn 0.3s ease-out forwards; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-picpay {
+            background-color: #21C25E;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-picpay:hover {
+            background-color: #1ba34f;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(33, 194, 94, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-[#1e293b] min-h-screen">
+
+    <div class="max-w-5xl mx-auto px-4 py-6 md:py-12">
+        <header class="flex flex-col md:flex-row justify-between items-center mb-10 gap-6">
+            <div class="text-center md:text-left">
+                <h1 class="text-3xl font-extrabold text-indigo-600 tracking-tight">FinancePro</h1>
+                <p class="text-slate-500 font-medium">Controle total e apoio ao projeto</p>
+            </div>
+            <div class="flex gap-4 items-center">
+                <button onclick="clearAll()" class="text-xs font-bold text-slate-400 hover:text-rose-500 transition-colors uppercase tracking-widest">
+                    Limpar Dados
+                </button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                <div class="flex items-center gap-3 mb-3 text-emerald-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                    <span class="text-sm font-semibold text-slate-500">Entradas</span>
+                </div>
+                <h2 id="display-income" class="text-2xl font-bold text-emerald-600">R$ 0,00</h2>
+            </div>
+
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                <div class="flex items-center gap-3 mb-3 text-rose-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                    <span class="text-sm font-semibold text-slate-500">Saídas</span>
+                </div>
+                <h2 id="display-expense" class="text-2xl font-bold text-rose-500">R$ 0,00</h2>
+            </div>
+
+            <div id="card-total" class="bg-indigo-600 p-6 rounded-[2rem] shadow-xl shadow-indigo-100 text-white">
+                <div class="flex items-center gap-3 mb-3 text-indigo-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                    <span class="text-sm font-semibold uppercase tracking-wider">Saldo Total</span>
+                </div>
+                <h2 id="display-total" class="text-3xl font-bold">R$ 0,00</h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-4 space-y-6">
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold mb-6 italic">Novo Registro</h3>
+                    <form id="finance-form" class="space-y-5">
+                        <div>
+                            <input type="text" id="desc" placeholder="Ex: Salário" required
+                                class="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-transparent focus:border-indigo-500 outline-none transition-all">
+                        </div>
+                        <div>
+                            <input type="number" step="0.01" id="amount" placeholder="Valor R$" required
+                                class="w-full px-4 py-3 rounded-xl bg-slate-50 border-2 border-transparent focus:border-indigo-500 outline-none transition-all">
+                        </div>
+                        <div class="flex p-1 bg-slate-100 rounded-2xl">
+                            <button type="button" onclick="setType('income')" id="btn-income" class="flex-1 py-3 rounded-xl text-sm font-bold bg-white text-emerald-600 shadow-sm transition-all">Entrada</button>
+                            <button type="button" onclick="setType('expense')" id="btn-expense" class="flex-1 py-3 rounded-xl text-sm font-bold text-slate-500 transition-all">Saída</button>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-indigo-600 text-white rounded-2xl font-bold hover:bg-indigo-700 shadow-lg active:scale-95 transition-all">Adicionar</button>
+                    </form>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border-2 border-emerald-100">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mb-4">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#21C25E" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.72-8.72 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">Apoie este Projeto</h4>
+                        <p class="text-sm text-slate-500 mb-6">Gostou da ferramenta? Nos ajude a mantê-la gratuita fazendo uma doação via PicPay.</p>
+                        
+                        <a href="https://link.picpay.com/p/177689663069e94a76bd02d" target="_blank" 
+                           class="btn-picpay w-full py-4 text-white rounded-2xl font-bold flex items-center justify-center gap-3">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                            Apoiar via PicPay
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold text-slate-800 tracking-tight text-center md:text-left">Histórico de Transações</h3>
+                    <span id="transaction-count" class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-bold">0 itens</span>
+                </div>
+                <div id="transaction-list" class="space-y-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let transactions = JSON.parse(localStorage.getItem('finance_pro_v2')) || [];
+        let currentType = 'income';
+
+        function setType(type) {
+            currentType = type;
+            document.getElementById('btn-income').className = type === 'income' ? "flex-1 py-3 rounded-xl text-sm font-bold bg-white text-emerald-600 shadow-sm transition-all" : "flex-1 py-3 rounded-xl text-sm font-bold text-slate-500 transition-all";
+            document.getElementById('btn-expense').className = type === 'expense' ? "flex-1 py-3 rounded-xl text-sm font-bold bg-white text-rose-500 shadow-sm transition-all" : "flex-1 py-3 rounded-xl text-sm font-bold text-slate-500 transition-all";
+        }
+
+        function updateUI() {
+            const list = document.getElementById('transaction-list');
+            list.innerHTML = '';
+            let income = 0, expense = 0;
+
+            transactions.forEach((t, i) => {
+                const isInc = t.type === 'income';
+                isInc ? income += t.amount : expense += t.amount;
+
+                list.innerHTML += `
+                    <div class="item-anim bg-white p-5 rounded-3xl flex items-center justify-between border border-slate-100 group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center ${isInc ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'}">
+                                ${isInc ? '↑' : '↓'}
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-800">${t.desc}</p>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase">${t.date}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="font-bold ${isInc ? 'text-emerald-600' : 'text-rose-600'}">
+                                ${isInc ? '+' : '-'} R$ ${t.amount.toLocaleString('pt-BR', {minFractionDigits: 2})}
+                            </span>
+                            <button onclick="remove(${i})" class="text-slate-300 hover:text-rose-500 transition-all">✕</button>
+                        </div>
+                    </div>`;
+            });
+
+            if(!transactions.length) list.innerHTML = `<div class="text-center py-20 text-slate-400 font-medium italic">Nenhuma transação encontrada.</div>`;
+
+            const total = income - expense;
+            document.getElementById('display-income').innerText = `R$ ${income.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('display-expense').innerText = `R$ ${expense.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('display-total').innerText = `R$ ${total.toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+            document.getElementById('card-total').className = total < 0 ? "bg-rose-600 p-6 rounded-[2rem] shadow-xl text-white" : "bg-indigo-600 p-6 rounded-[2rem] shadow-xl text-white";
+            document.getElementById('transaction-count').innerText = `${transactions.length} registros`;
+            localStorage.setItem('finance_pro_v2', JSON.stringify(transactions));
+        }
+
+        document.getElementById('finance-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            transactions.unshift({
+                desc: document.getElementById('desc').value,
+                amount: parseFloat(document.getElementById('amount').value),
+                type: currentType,
+                date: new Date().toLocaleString('pt-BR', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'})
+            });
+            e.target.reset();
+            updateUI();
+        });
+
+        function remove(i) { transactions.splice(i, 1); updateUI(); }
+        function clearAll() { if(confirm("Apagar tudo?")) { transactions = []; updateUI(); } }
+
+        updateUI();
+    </script>
+</body>
+</html>
+
